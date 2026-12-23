@@ -37,7 +37,11 @@ jobs:
           npm install --no-save --no-package-lock playwright@1
           mkdir shots | Out-Null
           $env:HIVE_CLAUDE = "$PWD\out\fakeclaude.exe"
-          $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = "--remote-debugging-port=9222"
+          # Test hook only, on the throwaway runner. It is elevated, so WebView2
+          # ignores the environment variable and needs the machine policy.
+          $key = "HKLM:\Software\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments"
+          New-Item -Path $key -Force | Out-Null
+          New-ItemProperty -Path $key -Name "HivePortal.exe" -Value "--remote-debugging-port=9222" -Force | Out-Null
           $app = Start-Process "$PWD\out\HivePortal.exe" -PassThru
           $up = $false
           foreach ($i in 1..60) {
