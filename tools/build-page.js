@@ -1,5 +1,6 @@
 'use strict';
-// Inlines CSS, JS and the star list into one self-contained page: dist/HivePortal.html
+// Builds what the app embeds: desktop/portal.html (CSS, JS and the star list inlined)
+// and a copy of the full knowledge archive.
 const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
@@ -16,8 +17,7 @@ const html = read('design/portal.html')
   .replace('/*CSS*/', () => read('design/portal.css'))
   .replace('/*DATA*/', () => inline)
   .replace('/*JS*/', () => read('design/portal.js'));
-fs.mkdirSync(path.join(root, 'dist'), { recursive: true });
 fs.mkdirSync(path.join(root, 'desktop'), { recursive: true });
-fs.writeFileSync(path.join(root, 'dist/HivePortal.html'), html);
 fs.writeFileSync(path.join(root, 'desktop/portal.html'), html);
+fs.copyFileSync(path.join(root, 'knowledge/roblox-knowledge.json.gz'), path.join(root, 'desktop/knowledge.json.gz'));
 console.log('stars', data.e.length, 'size', (html.length / 1e6).toFixed(2), 'MB');

@@ -28,7 +28,7 @@
       <button data-view="log">Flight Log</button>
     </nav>
     <div class="tools">
-      <span class="badge" title="This build is the visual design. No AI agents are connected yet.">DESIGN PREVIEW · sample activity</span>
+      <button id="status" class="badge" title="Claude connection">Checking Claude…</button>
       <button id="mute" title="Sound on/off">🔊</button>
       <button id="lockbtn" title="Lock">🔒</button>
     </div>
@@ -41,19 +41,30 @@
         <div><b id="s-done">0</b><small>improvements</small></div>
         <div><b id="s-know">0</b><small>knowledge stars</small></div>
       </div></div>
-      <div class="card"><h3>Project</h3><div id="projects"></div></div>
-      <div class="card"><h3>Token plan</h3><div id="plan"></div></div>
+      <div class="card"><h3>Projects</h3><div id="projects"></div>
+        <form id="newproject"><input id="newname" autocomplete="off" maxlength="60" placeholder="New game name"><button class="mini">Create</button></form>
+        <button class="mini wide" id="addfolder">Add existing folder…</button>
+        <div id="projtools"></div>
+      </div>
+      <div class="card"><h3>Bee tokens today</h3><div id="plan"></div>
+        <label class="opt">Bees at once <select id="parallel"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+        <label class="opt">Queen reviews work <input type="checkbox" id="review"></label>
+        <button class="mini wide" id="shortcut">Put icon on my desktop</button>
+      </div>
     </aside>
 
     <div id="combwrap"><svg id="beams"></svg><div id="comb"></div></div>
 
-    <aside id="drawer"></aside>
+    <aside id="console">
+      <div class="seg" id="mode"><button data-mode="chat">💬 Chat</button><button data-mode="build" class="on">🔨 Build</button></div>
+      <div id="feed"></div>
+      <form id="composer">
+        <textarea id="text" rows="2" maxlength="6000"></textarea>
+        <div class="bar"><span id="queenline"></span><button type="button" id="stop" class="stop" hidden>■ Stop</button><button class="gold" id="sendbtn">Plan swarm ➜</button></div>
+      </form>
+    </aside>
 
-    <form id="brief">
-      <svg viewBox="0 0 100 100"><use href="#i-queen"/></svg>
-      <input id="briefText" autocomplete="off" maxlength="300" placeholder="Tell the Queen what to build…  e.g. Add a pet system to Skybound Isles">
-      <button class="gold">Plan swarm ➜</button>
-    </form>
+    <aside id="drawer" hidden></aside>
   </section>
 
   <section id="v-galaxy" class="view" hidden>
@@ -71,7 +82,6 @@
   <section id="v-log" class="view" hidden><h2>Flight Log</h2><div id="loglist"></div></section>
 </main>
 
-<div id="modal" hidden></div>
 <div id="toast"></div>
 
 <svg width="0" height="0" style="position:absolute">
@@ -88,6 +98,7 @@
   <symbol id="i-queen" viewBox="0 0 100 100"><use href="#i-bee" y="10" width="100" height="100" transform="translate(5 0) scale(.9)"/><path d="M31 22l-4-19 13 10L50 0l10 13 13-10-4 19z" fill="#ffe08a" stroke="#c88400" stroke-width="2"/></symbol>
 </svg>
 
+<script>window.HIVE_TOKEN="__HIVE_TOKEN__";</script>
 <script>/*DATA*/</script>
 <script>/*JS*/</script>
 </body>

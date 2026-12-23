@@ -6,8 +6,8 @@
   "engines": { "node": ">=18" },
   "scripts": {
     "build:knowledge": "node tools/build-knowledge.js",
-    "build:preview": "node tools/build-preview.js",
-    "build:exe": "npm run build:preview && cd desktop && GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags \"-s -w -H windowsgui\" -o ../dist/HivePortal.exe ."
+    "build:page": "node tools/build-page.js",
+    "build:exe": "npm run build:page && cd desktop && GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags \"-s -w -H windowsgui\" -o ../dist/HivePortal.exe ."
   },
   "devDependencies": { "js-yaml": "4.1.0" }
 }

@@ -1,0 +1,66 @@
+name: windows
+on:
+  push:
+    branches: [claude/modest-cori-jlqe1c]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  app:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: desktop/go.mod
+          cache-dependency-path: desktop/go.sum
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build page and app
+        run: |
+          node tools/build-page.js
+          cd desktop
+          go build -trimpath -ldflags "-s -w -H windowsgui" -o ../out/HivePortal.exe .
+          go build -o ../out/fakeclaude.exe ./cmd/fakeclaude
+      - name: Engine tests
+        run: |
+          cd desktop
+          go vet ./...
+          go test -count=1 ./internal/...
+      - name: Drive the real HivePortal.exe (stand-in Claude)
+        run: |
+          npm install --no-save --no-package-lock playwright@1
+          mkdir shots | Out-Null
+          $env:HIVE_CLAUDE = "$PWD\out\fakeclaude.exe"
+          $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = "--remote-debugging-port=9222"
+          $app = Start-Process "$PWD\out\HivePortal.exe" -PassThru
+          $up = $false
+          foreach ($i in 1..60) {
+            try { Invoke-WebRequest http://127.0.0.1:9222/json/version -UseBasicParsing | Out-Null; $up = $true; break } catch { Start-Sleep 1 }
+          }
+          if (-not $up) { throw "HivePortal did not open its window (running: $(-not $app.HasExited))" }
+          node tools/e2e.js cdp:http://127.0.0.1:9222 shots
+          $code = $LASTEXITCODE
+          Stop-Process -Id $app.Id -ErrorAction SilentlyContinue
+          if ($code -ne 0) { throw "UI test failed" }
+          $link = Join-Path ([Environment]::GetFolderPath('Desktop')) 'Hive Portal.lnk'
+          if (-not (Test-Path $link)) { throw "desktop shortcut missing" }
+          "desktop shortcut created: $link"
+      - name: Check the real Claude Code on Windows accepts our calls
+        run: |
+          irm https://claude.ai/install.ps1 | iex
+          cd desktop
+          $env:HIVE_REAL_CLAUDE = "1"
+          go test -count=1 -v -run TestRealCLI ./internal/hive
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hive-portal-windows
+          path: |
+            shots/
+            out/HivePortal.exe
