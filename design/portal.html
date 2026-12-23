@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hive Portal</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+
+<section id="lock">
+  <div class="lockbox">
+    <div class="crest"><svg viewBox="0 0 100 100"><use href="#i-hive"/></svg></div>
+    <h1>HIVE<span>PORTAL</span></h1>
+    <p id="lockmsg">Enter the hive code</p>
+    <div id="pins"><i></i><i></i><i></i><i></i></div>
+    <div id="pad"></div>
+  </div>
+</section>
+
+<main id="app" hidden>
+  <header>
+    <div class="brand"><svg viewBox="0 0 100 100"><use href="#i-hive"/></svg><b>HIVE<span>PORTAL</span></b></div>
+    <nav>
+      <button data-view="hive" class="on">The Hive</button>
+      <button data-view="galaxy">Knowledge Galaxy</button>
+      <button data-view="log">Flight Log</button>
+    </nav>
+    <div class="tools">
+      <span class="badge" title="This build is the visual design. No AI agents are connected yet.">DESIGN PREVIEW · sample activity</span>
+      <button id="mute" title="Sound on/off">🔊</button>
+      <button id="lockbtn" title="Lock">🔒</button>
+    </div>
+  </header>
+
+  <section id="v-hive" class="view">
+    <aside class="side">
+      <div class="card"><h3>Swarm</h3><div class="stats">
+        <div><b id="s-work">0</b><small>working</small></div>
+        <div><b id="s-done">0</b><small>improvements</small></div>
+        <div><b id="s-know">0</b><small>knowledge stars</small></div>
+      </div></div>
+      <div class="card"><h3>Project</h3><div id="projects"></div></div>
+      <div class="card"><h3>Token plan</h3><div id="plan"></div></div>
+    </aside>
+
+    <div id="combwrap"><svg id="beams"></svg><div id="comb"></div></div>
+
+    <aside id="drawer"></aside>
+
+    <form id="brief">
+      <svg viewBox="0 0 100 100"><use href="#i-queen"/></svg>
+      <input id="briefText" autocomplete="off" maxlength="300" placeholder="Tell the Queen what to build…  e.g. Add a pet system to Skybound Isles">
+      <button class="gold">Plan swarm ➜</button>
+    </form>
+  </section>
+
+  <section id="v-galaxy" class="view" hidden>
+    <canvas id="galaxy"></canvas>
+    <div class="gsearch">
+      <input id="q" autocomplete="off" placeholder="Search the galaxy…  DataStore, DevEx, TweenService">
+      <div id="results"></div>
+    </div>
+    <div id="legend"></div>
+    <div id="tip" hidden></div>
+    <div id="reader" hidden></div>
+    <div class="ghint">drag to spin · scroll to zoom · click a star</div>
+  </section>
+
+  <section id="v-log" class="view" hidden><h2>Flight Log</h2><div id="loglist"></div></section>
+</main>
+
+<div id="modal" hidden></div>
+<div id="toast"></div>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-hive" viewBox="0 0 100 100"><path d="M50 4l40 23v46L50 96 10 73V27z" fill="none" stroke="#ffc93c" stroke-width="6"/><path d="M50 27l20 11.5v23L50 73 30 61.5v-23z" fill="#ffc93c"/></symbol>
+  <symbol id="i-bee" viewBox="0 0 100 100">
+    <g class="wing l"><ellipse cx="30" cy="34" rx="21" ry="13" transform="rotate(32 30 34)" fill="#bfe9ff" opacity=".75"/></g>
+    <g class="wing r"><ellipse cx="70" cy="34" rx="21" ry="13" transform="rotate(-32 70 34)" fill="#bfe9ff" opacity=".75"/></g>
+    <ellipse cx="50" cy="62" rx="19" ry="27" fill="#ffc93c"/>
+    <path d="M32 55h36M31 68h38M37 80h26" stroke="#1a1206" stroke-width="7"/>
+    <circle cx="50" cy="34" r="13" fill="#1a1206" stroke="#ffc93c" stroke-width="3"/>
+    <circle cx="45" cy="32" r="3" fill="#7ff6ff"/><circle cx="55" cy="32" r="3" fill="#7ff6ff"/>
+    <path d="M44 23q-4-11-13-13M56 23q4-11 13-13" fill="none" stroke="#ffc93c" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-queen" viewBox="0 0 100 100"><use href="#i-bee" y="10" width="100" height="100" transform="translate(5 0) scale(.9)"/><path d="M31 22l-4-19 13 10L50 0l10 13 13-10-4 19z" fill="#ffe08a" stroke="#c88400" stroke-width="2"/></symbol>
+</svg>
+
+<script>/*DATA*/</script>
+<script>/*JS*/</script>
+</body>
+</html>

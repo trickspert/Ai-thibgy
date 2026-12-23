@@ -1,0 +1,13 @@
+{
+  "name": "hive-portal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Honeycomb command portal: one Queen and ten worker agents for Roblox development",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build:knowledge": "node tools/build-knowledge.js",
+    "build:preview": "node tools/build-preview.js",
+    "build:exe": "npm run build:preview && cd desktop && GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags \"-s -w -H windowsgui\" -o ../dist/HivePortal.exe ."
+  },
+  "devDependencies": { "js-yaml": "4.1.0" }
+}
