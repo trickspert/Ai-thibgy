@@ -43,7 +43,19 @@ jobs:
           foreach ($i in 1..60) {
             try { Invoke-WebRequest http://127.0.0.1:9222/json/version -UseBasicParsing | Out-Null; $up = $true; break } catch { Start-Sleep 1 }
           }
-          if (-not $up) { throw "HivePortal did not open its window (running: $(-not $app.HasExited))" }
+          if (-not $up) {
+            "--- window title: $((Get-Process -Id $app.Id -ErrorAction SilentlyContinue).MainWindowTitle)"
+            "--- app data:"; Get-ChildItem "$env:LOCALAPPDATA\HivePortal" -ErrorAction SilentlyContinue | ForEach-Object Name
+            "--- webview processes:"; Get-CimInstance Win32_Process -Filter "name='msedgewebview2.exe'" | Select-Object -First 3 | ForEach-Object CommandLine
+            "--- port:"; netstat -ano | Select-String 9222
+            Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+            $area = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+            "--- screen $($area.Width)x$($area.Height)"
+            $bmp = New-Object System.Drawing.Bitmap($area.Width, $area.Height)
+            [System.Drawing.Graphics]::FromImage($bmp).CopyFromScreen($area.Location, [System.Drawing.Point]::Empty, $area.Size)
+            $bmp.Save("$PWD\shots\desktop.png")
+            throw "HivePortal did not open its window (running: $(-not $app.HasExited))"
+          }
           node tools/e2e.js cdp:http://127.0.0.1:9222 shots
           $code = $LASTEXITCODE
           Stop-Process -Id $app.Id -ErrorAction SilentlyContinue
